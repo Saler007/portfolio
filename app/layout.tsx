@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import Footer from "./components/Footer";
+import SiteHeader from "./components/SiteHeader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,23 +14,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "My Portfolio",
-  description: "Personal Portfolio Website",
+  title: "Chhun Pichpisal — Portfolio",
+  description: "Product designer and developer portfolio",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.className} ${geistMono.className} bg-zinc-950 text-zinc-100 antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-[#f4f2ed] text-[#171717] antialiased`}
       >
-        <div className="min-h-screen flex">
-          <Sidebar />
-          <div className="flex-1 md:ml-65 ml-10">
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-          </div>
-        </div>
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );
