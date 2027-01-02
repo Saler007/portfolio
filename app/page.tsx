@@ -1,194 +1,389 @@
 import Image from "next/image";
 import Link from "next/link";
+import ProjectsShowcase from "./components/ProjectsShowcase";
+import { projects } from "@/lib/projects";
+
+const disciplines = [
+  {
+    label: "01 — DESIGN",
+    title: "Visual & Spatial Systems",
+    description:
+      "Visual identity, graphic design, UI/UX, spatial thinking, and creative direction.",
+  },
+  {
+    label: "02 — DEVELOPMENT",
+    title: "Full-Stack Architecture",
+    description:
+      "Web applications, frontend development, backend systems, and mobile applications.",
+  },
+  {
+    label: "03 — ENGINEERING",
+    title: "Hardware & Automation",
+    description:
+      "Robotics, automation, electronics, embedded systems, and interactive technology.",
+  },
+  {
+    label: "04 — CREATIVE THINKING",
+    title: "Concept to Prototype",
+    description:
+      "Concept development, experimentation, problem-solving, and turning ideas into projects.",
+  },
+];
+
+const experiments = [
+  {
+    id: "EXP.01",
+    title: "Architectural sketches and spatial concepts",
+    href: "/projects/visual-and-brand-design",
+  },
+  {
+    id: "EXP.02",
+    title: "Visual design experiments",
+    href: "/projects/visual-and-brand-design",
+  },
+  {
+    id: "EXP.03",
+    title: "UI explorations",
+    href: "/projects/fuelcontrol",
+  },
+  {
+    id: "EXP.04",
+    title: "Robotics and hardware experiments",
+    href: "/projects/robotics-and-experiments",
+  },
+  {
+    id: "EXP.05",
+    title: "Creative coding",
+    href: "/projects/robot-control-system",
+  },
+  {
+    id: "EXP.06",
+    title: "Product concepts and prototypes",
+    href: "/projects/e-commerce-platform",
+  },
+];
+
+const approachSteps = [
+  {
+    number: "01",
+    title: "EXPLORE",
+    description: "Research, observe, and understand the problem.",
+  },
+  {
+    number: "02",
+    title: "IMAGINE",
+    description: "Develop concepts and explore possibilities.",
+  },
+  {
+    number: "03",
+    title: "CREATE",
+    description: "Design, develop, experiment, and build.",
+  },
+  {
+    number: "04",
+    title: "REFINE",
+    description: "Test, improve, and deliver meaningful results.",
+  },
+];
+
+const contactLinks = [
+  { label: "EMAIL", href: "mailto:chhunpichpisal096@gmail.com" },
+  { label: "GITHUB", href: "https://github.com/Saler007" },
+  {
+    label: "LINKEDIN",
+    href: "https://www.linkedin.com/in/pichpisal-chhun",
+  },
+  {
+    label: "INSTAGRAM",
+    href: "https://www.instagram.com/chhun.pichpisal/",
+  },
+];
 
 export default function Home() {
-  const projects = [
-    {
-      title: "Fuelcontrol",
-      category: "Web Application / Industrial Technology",
-      year: "2025",
-      description: "A VIN-based fuel filling management system connecting vehicle identification, filling programs, and operational workflows.",
-      image: "/lms.jpg",
-      wide: true,
-    },
-    {
-      title: "Atlas Studio",
-      category: "Software / Robotics",
-      year: "2025",
-      description: "A connected control interface for monitoring and operating advanced automation systems.",
-      image: "/task.jpg",
-    },
-    {
-      title: "Atelier Home",
-      category: "Full-Stack Development",
-      year: "2024",
-      description: "A refined digital storefront for curated furniture and considered living.",
-      image: "/invoice.jpg",
-    },
-  ];
-
   return (
-    <main className="overflow-hidden bg-[#f4f2ed]">
-      <section className="mx-auto grid min-h-[660px] max-w-[1280px] grid-cols-1 items-center px-6 pb-16 pt-12 md:px-12 lg:grid-cols-[1.08fr_0.92fr] lg:px-20">
-        <div className="relative z-10">
-          <p className="mb-7 text-[10px] uppercase leading-5 tracking-[0.18em] text-[#77756f]">
-            Designer / Developer<br />Based in Cambodia
-          </p>
-          <h1 className="max-w-[760px] text-[52px] font-medium leading-[0.96] tracking-[-0.055em] text-[#171717] sm:text-[66px] lg:text-[76px] xl:text-[86px]">
-            I design ideas.<br />
-            <span>I build <em className="font-serif font-normal">possibilities.</em></span>
-          </h1>
-          <p className="mt-7 max-w-[520px] text-[15px] leading-7 text-[#77756f]">
-            Transforming imagination into clear, functional, and scalable digital experiences.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects" className="rounded-[2px] bg-[#171717] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.12em] text-white">
-              Explore projects
-            </Link>
-            <Link href="/contact" className="rounded-[2px] border border-[#171717] px-5 py-3 text-[10px] font-medium uppercase tracking-[0.12em]">
-              Let&apos;s talk
-            </Link>
+    <main className="min-h-screen bg-[#f7f6f2] text-[#171717]">
+      {/* B. Hero Section */}
+      <section className="mx-auto w-full max-w-[1440px] border-b border-[#d5d4ce] px-6 pb-20 pt-12 md:px-12 lg:pb-24 lg:pt-16">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            <div className="flex flex-col gap-6">
+              <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#525250]">
+                [ A1 — INDEPENDENT CREATIVE TECHNOLOGIST ]
+              </p>
+
+              <h1 className="font-display text-[44px] font-bold leading-[1.03] tracking-[-1.6px] text-[#171717] sm:text-[56px] xl:text-[64px] xl:leading-[66px] xl:tracking-[-2px]">
+                I design ideas.
+                <br />
+                I build{" "}
+                <em className="font-serif text-[1.04em] font-normal italic text-[#4a5d46]">
+                  possibilities.
+                </em>
+              </h1>
+
+              <p className="max-w-[540px] text-[17px] leading-[28px] text-[#525250] sm:text-[18px] sm:leading-[29px]">
+                Exploring the intersection of design, technology, and
+                engineering. Turning creative ideas into digital experiences and
+                real-world solutions.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-8 pt-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-2 border border-[#171717] bg-[#171717] px-6 py-4 font-mono text-[12px] uppercase leading-[18px] tracking-[0.6px] text-white transition-colors hover:bg-[#252525]"
+                >
+                  <span>EXPLORE SELECTED WORKS</span>
+                  <img
+                    src="/figma/icon-arrow-light.svg"
+                    alt=""
+                    width={15}
+                    height={15}
+                    className="h-[15px] w-[15px] shrink-0 transition-transform group-hover:translate-x-1"
+                  />
+                </a>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center border border-[#d5d4ce] bg-[#f7f6f2] px-6 py-4 font-mono text-[12px] uppercase leading-[18px] tracking-[0.6px] text-[#171717] transition-colors hover:border-[#171717]"
+                >
+                  GET IN TOUCH
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#d5d4ce] pt-6 font-mono text-[12px] uppercase leading-[18px]">
+                <span className="tracking-[1.2px] text-[#252525]">
+                  DESIGN. CODE. BUILD.
+                </span>
+                <span className="tracking-[0.4px] text-[#525250]">
+                  DIGITAL &amp; PHYSICAL SYSTEMS
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="relative mt-12 h-[420px] lg:mt-0 lg:h-[520px]">
-          <div className="absolute right-0 top-0 h-[88%] w-[78%] overflow-hidden bg-[#d9d7d1]">
-            <Image src="/lms.jpg" alt="Digital workspace" fill sizes="(max-width: 1024px) 80vw, 40vw" className="object-cover" priority />
-          </div>
-          <div className="absolute bottom-0 left-0 h-28 w-28 border border-[#b8b5ac] md:h-36 md:w-36" />
+
+          <figure className="flex flex-col gap-2 lg:col-span-5">
+            <div className="relative h-[380px] w-full overflow-hidden border border-[#d5d4ce] bg-[#e8e7e2] sm:h-[460px] lg:h-[520px]">
+              <Image
+                src="/figma/hero-architecture.png"
+                alt="Minimalist architectural concrete geometry and diagonal sunlight study"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+                priority
+              />
+            </div>
+            <figcaption className="flex flex-col gap-1 pt-1 font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#525250]">
+              <span>[ FIG. 01 ] SPATIAL GEOMETRY — FORM STUDY</span>
+              <span>2026</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] border-t border-[#cbc8bf] px-6 py-16 md:px-12 lg:px-20">
-        <div className="grid gap-10 md:grid-cols-[0.32fr_0.68fr]">
-          <p className="text-[10px] uppercase leading-5 tracking-[0.18em] text-[#77756f]">A little about<br />myself / 01</p>
-          <div>
-            <h2 className="max-w-3xl text-[32px] leading-[1.12] tracking-[-0.04em] md:text-[48px]">
-              I turn complex problems into clear, thoughtful digital experiences.
+      {/* C. About Section */}
+      <section
+        id="about"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-16 border-b border-[#d5d4ce] px-6 py-20 md:px-12 lg:scroll-mt-0 lg:py-24"
+      >
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#525250]">
+              [ 01 — ABOUT ]
+            </p>
+            <h2 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.8px] text-[#171717] md:text-[36px] md:leading-[42px]">
+              A little about
+              <br />
+              what I do.
             </h2>
-            <p className="mt-6 max-w-2xl text-[15px] leading-7 text-[#77756f]">
-              I&apos;m a product-minded developer with a focus on interface design, practical systems, and reliable products from first idea to final delivery.
+            <div className="flex flex-col gap-4 text-[15px] leading-[24px] text-[#525250]">
+              <p>
+                I&apos;m someone who enjoys exploring how things look, work, and
+                come together. From drawing and spatial design to programming
+                and engineering, I find inspiration in the process of turning an
+                idea into something real.
+              </p>
+              <p>
+                I enjoy moving between creativity and logic — designing an
+                experience, solving a technical problem, and building something
+                that works.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 border-l border-t border-[#d5d4ce] sm:grid-cols-2 lg:col-span-7">
+            {disciplines.map((item) => (
+              <article
+                key={item.label}
+                className="flex flex-col gap-4 border-b border-r border-[#d5d4ce] bg-[#f7f6f2] p-8"
+              >
+                <p className="font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#4a5d46]">
+                  {item.label}
+                </p>
+                <h3 className="font-display text-[18px] font-medium leading-[24px] tracking-[-0.1px] text-[#171717]">
+                  {item.title}
+                </h3>
+                <p className="text-[13px] leading-[20px] text-[#525250]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* D. Projects Section (Interactive filter) */}
+      <ProjectsShowcase projects={projects} />
+
+      {/* E. Creative Experiments Section */}
+      <section
+        id="experiments"
+        className="w-full scroll-mt-16 border-b border-[#d5d4ce] bg-[#f2f1ec] lg:scroll-mt-0"
+      >
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-12 px-6 py-20 md:px-12 lg:grid-cols-12 lg:gap-16 lg:py-24">
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#525250]">
+              [ 03 — CREATIVE EXPERIMENTS ]
+            </p>
+            <h2 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.8px] text-[#171717] md:text-[36px] md:leading-[42px]">
+              Curiosity has no
+              <br />
+              fixed direction.
+            </h2>
+            <p className="text-[15px] leading-[24px] text-[#525250]">
+              A living digital sketchbook of personal explorations outside
+              regular client or development work.
+            </p>
+            <figure className="flex flex-col gap-1 pt-2">
+              <div className="relative h-[240px] w-full overflow-hidden border border-[#d5d4ce] bg-[#e8e7e2] sm:h-[256px]">
+                <Image
+                  src="/figma/experiments-sketchbook.png"
+                  alt="Architectural axonometric sketches and technical geometry drawings on drafting paper"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 38vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="pt-1 font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#525250]">
+                [ FIG. 07 ] ARCHIVE SKETCHBOOK — AXONOMETRIC STUDIES
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="border-b border-t border-[#d5d4ce] lg:col-span-7">
+            {experiments.map((experiment, index) => (
+              <Link
+                key={experiment.id}
+                href={experiment.href}
+                className={`group flex items-center justify-between gap-4 py-6 transition-colors hover:bg-[#e8e7e2]/60 ${
+                  index > 0 ? "border-t border-[#d5d4ce]" : ""
+                }`}
+              >
+                <div className="flex min-w-0 items-baseline gap-6 px-2">
+                  <span className="shrink-0 font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#4a5d46]">
+                    {experiment.id}
+                  </span>
+                  <span className="truncate font-display text-[17px] font-medium leading-[24px] tracking-[-0.1px] text-[#171717] sm:text-[18px]">
+                    {experiment.title}
+                  </span>
+                </div>
+                <img
+                  src="/figma/icon-arrow-experiment.svg"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="mr-2 h-[18px] w-[18px] shrink-0 transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* F. My Approach Section */}
+      <section className="mx-auto w-full max-w-[1440px] border-b border-[#d5d4ce] px-6 py-20 md:px-12 lg:py-24">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#525250]">
+              [ 04 — MY APPROACH ]
+            </p>
+            <h2 className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.8px] text-[#171717] md:text-[36px] md:leading-[42px]">
+              From idea to reality.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 pt-4 sm:grid-cols-2 lg:grid-cols-4">
+            {approachSteps.map((step) => (
+              <article
+                key={step.number}
+                className="flex flex-col gap-2 border-t border-[#171717] pt-6"
+              >
+                <p className="font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#4a5d46]">
+                  {step.number}
+                </p>
+                <h3 className="font-display text-[24px] font-medium leading-[30px] tracking-[-0.3px] text-[#171717]">
+                  {step.title}
+                </h3>
+                <p className="text-[15px] leading-[24px] text-[#525250]">
+                  {step.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* G. Contact Section & Minimal Footer */}
+      <section
+        id="contact"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-16 px-6 pb-8 pt-20 md:px-12 lg:scroll-mt-0 lg:pt-24"
+      >
+        <div className="grid grid-cols-1 items-end gap-12 border-b border-[#d5d4ce] pb-16 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col gap-6 lg:col-span-8">
+            <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#525250]">
+              [ 05 — CONTACT ]
+            </p>
+            <h2 className="font-display text-[40px] font-bold leading-[44px] tracking-[-1.2px] text-[#171717] md:text-[48px] md:leading-[52px] md:tracking-[-1.4px]">
+              Have an idea?
+              <br />
+              Let&apos;s make it real.
+            </h2>
+            <p className="max-w-[560px] text-[17px] leading-[28px] text-[#525250] sm:text-[18px] sm:leading-[29px]">
+              Always interested in creative collaborations, meaningful projects,
+              and interesting problems to solve.
             </p>
           </div>
+
+          <div className="flex flex-col gap-2 lg:col-span-4">
+            {contactLinks.map((link) => {
+              const external = link.href.startsWith("http");
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="group flex items-center justify-between border-b border-[#d5d4ce] py-2 font-mono text-[12px] uppercase leading-[18px] tracking-[0.6px] text-[#171717] transition-colors hover:border-[#171717]"
+                >
+                  <span>{link.label}</span>
+                  <img
+                    src="/figma/icon-arrow-contact.svg"
+                    alt=""
+                    width={15}
+                    height={15}
+                    className="h-[15px] w-[15px] shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              );
+            })}
+          </div>
         </div>
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
-          {[
-            ["01", "Visual Identity", "Building distinct systems, color, type, and structure."],
-            ["02", "Product Design", "Turning user needs into clear and useful workflows."],
-            ["03", "Development", "Creating responsive, accessible, and maintainable products."],
-          ].map(([number, title, text]) => (
-            <article key={number} className="border-t border-[#cbc8bf] pt-5">
-              <p className="text-[10px] text-[#77756f]">{number}</p>
-              <h3 className="mt-5 text-lg font-medium">{title}</h3>
-              <p className="mt-3 max-w-xs text-[13px] leading-6 text-[#77756f]">{text}</p>
-            </article>
-          ))}
-        </div>
+
+        <footer className="flex flex-col justify-between gap-4 pt-8 font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#525250] sm:flex-row sm:items-center">
+          <p>Designed and built with curiosity.</p>
+          <p>© 2026 CHHUN PICHPISAL</p>
+        </footer>
       </section>
-
-      <section className="mx-auto max-w-[1280px] px-6 pb-20 md:px-12 lg:px-20">
-        <div className="mb-8 flex items-end justify-between border-t border-[#cbc8bf] pt-5">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#77756f]">Selected work</p>
-            <h2 className="mt-2 text-[38px] tracking-[-0.04em]">Projects</h2>
-          </div>
-          <Link href="/projects" className="text-[10px] uppercase tracking-[0.14em] underline underline-offset-4">View all</Link>
-        </div>
-
-        <article className="grid border-t border-[#cbc8bf] pt-5 md:grid-cols-[1.55fr_0.45fr]">
-          <div className="relative aspect-[16/9] overflow-hidden bg-[#dedbd4] md:mr-8">
-            <Image src={projects[0].image} alt={projects[0].title} fill sizes="70vw" className="object-cover" priority />
-          </div>
-          <div className="flex flex-col justify-between py-6 md:py-0">
-            <div>
-              <p className="text-[11px] uppercase leading-5 tracking-[0.16em] text-[#77756f]">{projects[0].category}</p>
-              <p className="mt-2 text-[11px] text-[#77756f]">{projects[0].year}</p>
-              <h3 className="mt-8 text-4xl font-medium uppercase tracking-[-0.04em]">{projects[0].title}</h3>
-              <p className="mt-5 max-w-sm leading-7 text-[#77756f]">{projects[0].description}</p>
-            </div>
-            <Link href="/projects" className="mt-8 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.14em]">
-              View project <span className="text-lg">↗</span>
-            </Link>
-          </div>
-        </article>
-
-        <div className="mt-12 grid gap-12 md:grid-cols-2">
-          {projects.slice(1).map((project) => (
-            <article key={project.title}>
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#dedbd4]">
-                <Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-              </div>
-              <div className="mt-4 flex items-start justify-between border-t border-[#cbc8bf] pt-4">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-[#77756f]">{project.category}</p>
-                  <h3 className="mt-3 text-2xl font-medium tracking-[-0.03em]">{project.title}</h3>
-                </div>
-                <p className="text-[11px] text-[#77756f]">{project.year}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-20 border-t border-[#cbc8bf] pt-5">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-[#77756f]">More case studies</p>
-          <h2 className="mt-3 text-[38px] tracking-[-0.04em]">Outstanding projects</h2>
-        </div>
-        <div className="mt-8 grid gap-12 md:grid-cols-2">
-          {[
-            ["Robot Control System", "Design / Robotics", "2025", "/task.jpg"],
-            ["E-Commerce Platform", "Full-Stack Development", "2024", "/invoice.jpg"],
-          ].map(([title, category, year, image]) => (
-            <article key={title}>
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#dedbd4]">
-                <Image src={image} alt={title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-              </div>
-              <div className="mt-4 flex justify-between border-t border-[#cbc8bf] pt-4">
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#77756f]">{category}</p>
-                  <h3 className="mt-3 text-xl font-medium">{title}</h3>
-                </div>
-                <p className="text-[10px] text-[#77756f]">{year}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1280px] border-t border-[#cbc8bf] px-6 py-16 md:px-12 lg:px-20">
-        <div className="grid gap-10 md:grid-cols-[0.32fr_0.68fr]">
-          <p className="text-[10px] uppercase leading-5 tracking-[0.18em] text-[#77756f]">From ideas to<br />websites / 02</p>
-          <div>
-            <h2 className="text-[32px] leading-[1.12] tracking-[-0.04em] md:text-[48px]">Tools I rely on</h2>
-            <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#77756f]">
-              A practical toolkit for research, design, development, and shipping.
-            </p>
-          </div>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            ["Cursor", "/cursor.webp"],
-            ["VS Code", "/vscode.webp"],
-            ["Figma", "/lovable.webp"],
-            ["ChatGPT", "/chatgpt.webp"],
-          ].map(([name, image]) => (
-            <div key={name} className="flex items-center gap-3 border-t border-[#cbc8bf] pt-4">
-              <div className="relative h-9 w-9 flex-none overflow-hidden rounded-md">
-                <Image src={image} alt="" fill sizes="36px" className="object-cover" />
-              </div>
-              <p className="text-[13px]">{name}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="mx-auto max-w-[1280px] border-t border-[#cbc8bf] px-6 py-12 md:px-12 lg:px-20">
-        <div className="grid gap-10 md:grid-cols-2">
-          <h2 className="text-[40px] leading-[1.05] tracking-[-0.04em] md:text-[64px]">Have an idea?<br />Let&apos;s make it real.</h2>
-          <div className="md:text-right">
-            <Link href="/contact" className="text-sm uppercase tracking-[0.14em] underline underline-offset-8">Get in touch ↗</Link>
-            <p className="mt-16 text-xs text-[#77756f]">© 2026 Chhun Pichpisal</p>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

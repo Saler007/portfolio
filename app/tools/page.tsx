@@ -1,5 +1,11 @@
 import Image from "next/image";
 
+export const metadata = {
+  title: "Tools",
+  description:
+    "The practical toolkit Chhun Pichpisal uses for research, design, development, and shipping.",
+};
+
 const tools = [
   ["Cursor", "/cursor.webp", "Editor"],
   ["VS Code", "/vscode.webp", "Editor"],
@@ -17,27 +23,43 @@ const tools = [
 
 export default function Tools() {
   return (
-    <main className="min-h-screen bg-[#f4f2ed]">
-      <section className="mx-auto max-w-[1280px] px-6 pb-24 pt-14 md:px-12 lg:px-20">
-        <header className="border-t border-[#cbc8bf] pt-5">
-          <p className="text-[10px] uppercase leading-5 tracking-[0.18em] text-[#77756f]">From ideas to<br />websites / 02</p>
-          <h1 className="mt-6 text-[52px] tracking-[-0.055em] md:text-[72px]">Tools I rely on</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#77756f]">A practical toolkit for research, design, development, and shipping.</p>
+    <main className="flex min-h-screen w-full justify-center bg-zinc-950 px-6 py-12 md:px-12 md:py-20 lg:px-16">
+      <div className="w-full">
+        <header className="mb-12">
+          <h1 className="mb-2 text-4xl font-bold leading-none tracking-tight text-zinc-100 md:text-5xl">
+            Tools I rely on
+          </h1>
+          <p className="text-md text-zinc-400">
+            A practical toolkit for research, design, development, and shipping.
+          </p>
         </header>
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {tools.map(([name, image, category]) => (
-            <div key={name} className="flex items-center gap-4 border-t border-[#cbc8bf] pt-4">
-              <div className="relative h-12 w-12 flex-none overflow-hidden rounded-md">
-                <Image src={image} alt="" fill sizes="48px" className="object-cover" />
+            <div
+              key={name}
+              className="group flex w-full cursor-pointer items-center gap-4 rounded-xl p-4 transition-all duration-300 hover:bg-zinc-900/30"
+            >
+              <div className="relative h-12 w-12 flex-shrink-0">
+                <Image
+                  src={image}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-full w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-110"
+                />
               </div>
-              <div className="min-w-0">
-                <p className="truncate text-[14px] font-medium">{name}</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-[#77756f]">{category}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-base font-medium text-zinc-100 group-hover:text-zinc-50">
+                  {name}
+                </p>
+                <p className="text-xs text-zinc-500 group-hover:text-zinc-400">
+                  {category}
+                </p>
               </div>
             </div>
           ))}
         </div>
-      </section>
+      </div>
     </main>
   );
 }

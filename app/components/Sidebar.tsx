@@ -1,114 +1,203 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { TypingAnimation } from "@/app/components/ui/typing-animation";
-
-type IconProps = { className?: string };
-
-function Icon({ name, className = "h-5 w-5" }: IconProps & { name: "home" | "projects" | "experience" | "tools" | "about" | "contact" }) {
-  const paths: Record<typeof name, ReactNode> = {
-    home: <path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-5H9v5H4a1 1 0 0 1-1-1z" />,
-    projects: <path d="M4 6h10v8H4zm6 8h10v6H10zm4-10h6v6h-6z" />,
-    experience: <><path d="M7 3h10l3 4v14H4V7z" /><path d="M14 3v4h4M8 13h8M8 17h8" /></>,
-    tools: <><path d="M14 7a4 4 0 0 1 0 8l6 6-2 2-6-6a4 4 0 1 1 2-10z" /><path d="m13 8 3 3" /></>,
-    about: <><circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" /></>,
-    contact: <><path d="M3 7h18v12H3z" /><path d="m3 7 9 7 9-7" /></>,
-  };
-
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      {paths[name]}
-    </svg>
-  );
-}
+import { useEffect, useState } from "react";
 
 const navItems = [
-  { href: "/", label: "Home", icon: "home" as const },
-  { href: "/projects", label: "Projects", icon: "projects" as const },
-  { href: "/experience", label: "Experience", icon: "experience" as const },
-  { href: "/tools", label: "Tools", icon: "tools" as const },
-  { href: "/about", label: "About", icon: "about" as const },
-  { href: "/contact", label: "Contact", icon: "contact" as const },
+  { href: "/#about", label: "ABOUT", count: "01", boxed: false },
+  { href: "/#projects", label: "PROJECTS", count: "05", boxed: true },
+  { href: "/#experiments", label: "EXPERIMENTS", count: "06", boxed: true },
+  { href: "/#contact", label: "CONTACT", count: "05", boxed: false },
 ];
 
 const socials = [
-  ["GitHub", "https://github.com/HexagonDigitalServices"],
-  ["LinkedIn", "https://www.linkedin.com/company/hexagondigtial-services/"],
-  ["Instagram", "https://www.instagram.com/hexagondigitalservices/"],
+  { label: "GitHub", href: "https://github.com/HexagonDigitalServices" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/hexagondigtial-services/",
+  },
+  { label: "IG", href: "https://www.instagram.com/hexagondigitalservices/" },
 ];
+
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+
+  return (
+    <div className="flex h-full flex-col justify-between gap-12 px-6 py-6">
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-2 border-b border-[#d5d4ce] pb-6">
+          <Link
+            href="/"
+            onClick={onNavigate}
+            className="font-display text-[26px] font-bold leading-[42px] tracking-[-0.9px] text-[#171717]"
+          >
+            CHHUN PICHPISAL
+          </Link>
+          <p className="font-mono text-[12px] uppercase leading-[18px] tracking-[1.2px] text-[#4a5d46]">
+            DESIGN. CODE. BUILD.
+          </p>
+          <p className="pt-1 text-[13px] leading-[20px] text-[#525250]">
+            Independent creative technologist turning ideas into digital and
+            physical systems.
+          </p>
+        </div>
+
+        <nav className="flex flex-col gap-1" aria-label="Primary">
+          {navItems.map((item) => {
+            const isProjectsRoute =
+              item.label === "PROJECTS" && pathname.startsWith("/projects");
+            const isAboutRoute =
+              item.label === "ABOUT" && pathname === "/about";
+            const isContactRoute =
+              item.label === "CONTACT" && pathname === "/contact";
+            const active = isProjectsRoute || isAboutRoute || isContactRoute;
+
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={`group flex items-center justify-between p-2 font-mono text-[12px] uppercase leading-[18px] tracking-[0.6px] transition-colors ${
+                  active
+                    ? "bg-[#e8e7e2] text-[#171717]"
+                    : "text-[#525250] hover:bg-[#e8e7e2]/70 hover:text-[#171717]"
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.boxed ? (
+                  <span className="border border-[#d5d4ce] bg-[#f7f6f2] px-[5px] py-[2px] text-[12px] leading-[18px] tracking-[0.4px] text-[#525250]">
+                    {item.count}
+                  </span>
+                ) : (
+                  <span className="text-[12px] leading-[18px] tracking-[0.4px] text-[#525250]">
+                    {item.count}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="flex flex-col gap-4 border-t border-[#d5d4ce] pt-6">
+        <div className="flex items-center gap-2">
+          <span
+            className="h-2 w-2 shrink-0 rounded-full bg-[#4a5d46]"
+            aria-hidden="true"
+          />
+          <p className="font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#252525]">
+            Available for selected projects
+          </p>
+        </div>
+
+        <Link
+          href="/contact"
+          onClick={onNavigate}
+          className="flex w-full items-center justify-center gap-2 border border-[#171717] bg-[#171717] px-4 py-[9px] font-mono text-[12px] uppercase leading-[18px] tracking-[0.6px] text-white transition-colors hover:bg-[#252525]"
+        >
+          <img
+            src="/figma/icon-start-project.svg"
+            alt=""
+            width={15}
+            height={15}
+            className="h-[15px] w-[15px] shrink-0"
+          />
+          <span>START A PROJECT</span>
+        </Link>
+
+        <div className="flex items-center justify-between pt-1">
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[12px] leading-[18px] tracking-[0.4px] text-[#525250] transition-colors hover:text-[#171717]"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Sidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState(pathname);
+
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <>
-      <header className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-zinc-900 bg-zinc-950/90 px-4 backdrop-blur md:hidden">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/Hexagon.png" alt="Chhun Pichpisal" width={40} height={40} className="rounded-full ring-1 ring-zinc-800" priority />
-          <div>
-            <p className="text-sm font-semibold text-zinc-100">Chhun Pichpisal</p>
-            <TypingAnimation className="text-xs text-zinc-400" words={["Design", "Build", "Ship"]} loop />
-          </div>
+      <header className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-[#d5d4ce] bg-[#f2f1ec]/95 px-6 backdrop-blur-sm lg:hidden">
+        <Link
+          href="/"
+          className="font-display text-[26px] font-bold tracking-[-0.7px] text-[#171717]"
+        >
+          room.
         </Link>
-        <button type="button" onClick={() => setOpen(true)} className="rounded-lg p-2 text-zinc-300 hover:bg-zinc-900" aria-label="Open navigation">
-          <Icon name="projects" className="h-5 w-5" />
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="border border-[#d5d4ce] bg-[#f7f6f2] px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.6px] text-[#171717]"
+          aria-label="Open navigation"
+          aria-expanded={open}
+        >
+          MENU
         </button>
       </header>
 
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-[260px] flex-col border-r border-zinc-800 bg-zinc-950 px-5 py-8 md:flex">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/Hexagon.png" alt="Chhun Pichpisal" width={48} height={48} className="rounded-full ring-1 ring-zinc-800" priority />
-          <div>
-            <p className="font-semibold text-zinc-100">Chhun Pichpisal</p>
-            <TypingAnimation className="text-xs text-zinc-400" words={["Design", "Build", "Ship"]} loop />
-          </div>
-        </Link>
-        <nav className="mt-8" aria-label="Primary">
-          <ul className="space-y-1">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${pathname === item.href ? "bg-zinc-800 text-zinc-50" : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"}`} aria-current={pathname === item.href ? "page" : undefined}>
-                  <Icon name={item.icon} className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="mt-auto">
-          <p className="mb-3 text-xs uppercase tracking-widest text-zinc-600">Connect</p>
-          <div className="space-y-2">
-            {socials.map(([label, href]) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="block text-sm text-zinc-400 transition hover:text-zinc-100">{label}</a>
-            ))}
-          </div>
-        </div>
+      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-[260px] overflow-y-auto border-r border-[#d5d4ce] bg-[#f2f1ec] lg:block">
+        <SidebarContent />
       </aside>
 
       {open && (
-        <div className="fixed inset-0 z-[70] md:hidden">
-          <button type="button" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} aria-label="Close navigation" />
-          <aside className="absolute right-0 top-0 h-full w-[320px] border-l border-zinc-800 bg-zinc-950 p-6">
-            <div className="mb-8 flex items-center justify-between">
-              <p className="font-semibold text-zinc-100">Navigation</p>
-              <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-900" aria-label="Close navigation">×</button>
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-[#171717]/40"
+            onClick={() => setOpen(false)}
+            aria-label="Close navigation"
+          />
+          <aside className="absolute right-0 top-0 h-full w-full max-w-[300px] overflow-y-auto border-l border-[#d5d4ce] bg-[#f2f1ec]">
+            <div className="flex items-center justify-between border-b border-[#d5d4ce] px-6 py-4">
+              <span className="font-mono text-[12px] uppercase tracking-[1.2px] text-[#525250]">
+                [ INDEX ]
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="border border-[#d5d4ce] bg-[#f7f6f2] px-3 py-1 font-mono text-[12px] uppercase tracking-[0.6px] text-[#171717]"
+                aria-label="Close navigation"
+              >
+                CLOSE
+              </button>
             </div>
-            <nav aria-label="Mobile">
-              <ul className="space-y-1">
-                {navItems.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} onClick={() => setOpen(false)} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${pathname === item.href ? "bg-zinc-800 text-zinc-50" : "text-zinc-300"}`}>
-                      <Icon name={item.icon} />
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <SidebarContent onNavigate={() => setOpen(false)} />
           </aside>
         </div>
       )}
